@@ -31,13 +31,22 @@ final class DashboardModelBuilder {
 		cards.clear();
 		DashboardCard visibleSmartTop = smartTopVisible ? smartTopCard : null;
 		if (visibleSmartTop != null) cards.add(visibleSmartTop);
+		DashboardCard hero = null;
 		for (DashboardItems.Item item : DashboardItems.getDashboardItems(ctx, store)) {
 			if (shouldSuppressRecent(visibleSmartTop != null, item.id)) continue;
-			if ((visibleSmartTop != null) && (visibleSmartTop.targetId == item.id)) continue;
+			boolean youtube = isYoutube(item.name);
+			if (!youtube && (visibleSmartTop != null) && (visibleSmartTop.targetId == item.id)) continue;
 			DashboardCard card = DashboardCard.item(item);
 			if (automotive && (item.addonInfo != null)) card = card.withTitle(emphasizeAddonTitle(card.title));
-			cards.add(card);
+			if (youtube) hero = card.asHero();
+			else cards.add(card);
 		}
+		// YouTube always comes first, above SmartTop.
+		if (hero != null) cards.add(0, hero);
+	}
+
+	static boolean isYoutube(String name) {
+		return (name != null) && name.endsWith(".YoutubeAddon");
 	}
 
 	List<DashboardItems.Item> getDashboardItems(List<DashboardCard> cards) {

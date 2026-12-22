@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="@dimen/dashboard_tile_height"
     android:layout_margin="@dimen/dashboard_card_margin"
-    android:background="@drawable/media_item_bg"
+    android:background="@drawable/dashboard_tile_bg"
     android:clickable="true"
     android:focusable="true"
     android:minHeight="@dimen/dashboard_tile_height"
@@ -18,29 +18,28 @@
         android:contentDescription="@null"
         android:padding="@dimen/dashboard_tile_icon_padding"
         android:scaleType="fitCenter"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dashboard_item_title"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
         app:tint="?attr/colorOnSecondary" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/dashboard_item_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
         android:ellipsize="end"
-        android:gravity="start"
+        android:gravity="center"
         android:maxLines="1"
+        android:textAppearance="?attr/textAppearanceListItem"
         android:textSize="@dimen/dashboard_tile_title_size"
         android:textStyle="bold"
-        android:textAppearance="?attr/textAppearanceListItem"
-		app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/dashboard_item_edit_actions"
-        app:layout_constraintStart_toEndOf="@id/dashboard_item_icon"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="packed"
-        app:layout_goneMarginBottom="0dp"
-        app:layout_goneMarginEnd="0dp"
-        android:layout_marginStart="@dimen/dashboard_tile_text_gap" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/dashboard_item_icon" />
 
     <com.google.android.material.textview.MaterialTextView
         android:id="@+id/dashboard_item_subtitle"
@@ -116,7 +115,7 @@
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintStart_toStartOf="parent">
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/dashboard_action_move_earlier"

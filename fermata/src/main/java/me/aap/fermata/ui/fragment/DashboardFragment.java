@@ -399,6 +399,11 @@ public class DashboardFragment extends MainActivityFragment
 			adapter.setSmartTopLayout(SmartTopLayoutPolicy.resolve(widthDp,
 					list.getResources().getConfiguration().fontScale));
 		}
+		if (MainActivityDelegate.get(list.getContext()).isCarActivity()) {
+			spans = getCarSpanCount(getMeasuredWidthDp(width, list.getRootView().getWidth(),
+					getFullWidthDp(list.getContext()),
+					list.getResources().getDisplayMetrics().density), spans);
+		}
 		if (editMode) spans = getEditSpanCount(spans);
 		if (spans != layoutManager.getSpanCount()) {
 			layoutManager.setSpanCount(spans);
@@ -473,6 +478,12 @@ public class DashboardFragment extends MainActivityFragment
 		return Math.max(2, Math.min(4, spans));
 	}
 
+	/** Car tiles are stacked (icon over title), so more of them fit in one row. */
+	static int getCarSpanCount(float widthDp, int normalSpanCount) {
+		if (widthDp < 460F) return normalSpanCount;
+		return Math.max(3, Math.min(4, (int) (widthDp / 170F)));
+	}
+
 	static int getEditSpanCount(int normalSpanCount) {
 		return Math.max(1, Math.min(2, normalSpanCount));
 	}
@@ -489,6 +500,7 @@ public class DashboardFragment extends MainActivityFragment
 		private static final int VIEW_TYPE_CARD = 0;
 		private static final int VIEW_TYPE_SMART_TOP = 1;
 		private static final int VIEW_TYPE_SMART_TOP_V2 = 2;
+		private static final int VIEW_TYPE_HERO = 3;
 		private static final Object PAYLOAD_SMART_TOP_TIMELINE = new Object();
 		private final Context ctx;
 		private final MainActivityDelegate activity;
@@ -571,6 +583,7 @@ public class DashboardFragment extends MainActivityFragment
 			int layout = switch (viewType) {
 				case VIEW_TYPE_SMART_TOP -> R.layout.dashboard_smart_top_item;
 				case VIEW_TYPE_SMART_TOP_V2 -> R.layout.dashboard_smart_top_v2_item;
+				case VIEW_TYPE_HERO -> R.layout.dashboard_youtube_item;
 				default -> R.layout.dashboard_item;
 			};
 			View v = LayoutInflater.from(parent.getContext()).inflate(layout, parent, false);
@@ -585,6 +598,14 @@ public class DashboardFragment extends MainActivityFragment
 				if (card.smartTopState != null) SmartTopLayoutController.apply(holder.itemView,
 						card.smartTopState, activity.isCarActivity());
 				else applySmartTopFontScale(holder.itemView);
+			}
+			if (card.isHero()) {
+				holder.itemView.setOnClickListener(v -> {
+					if (editMode || !acceptClick()) return;
+					activity.setActiveNavItemId(R.id.dashboard_fragment);
+					activity.showFragmentWhenReady(card.targetId);
+				});
+				return;
 			}
 			boolean editable = editMode && !card.fixed;
 			if ((card.smartTopState != null) && (smartTopBinder != null)) {
@@ -713,8 +734,8 @@ public class DashboardFragment extends MainActivityFragment
 			holder.editActions.setVisibility(editable ? View.VISIBLE : View.GONE);
 			if (!editable) return;
 			int from = cards.indexOf(card);
-			int earlier = getMoveTarget(from, -1, cards.size(), i -> cards.get(i).fixed);
-			int later = getMoveTarget(from, 1, cards.size(), i -> cards.get(i).fixed);
+			int earlier = getMoveTarget(from, -1, cards.size(), i -> cards.get(i).isPinned());
+			int later = getMoveTarget(from, 1, cards.size(), i -> cards.get(i).isPinned());
 			setMoveActionEnabled(holder.moveEarlier, earlier != -1);
 			setMoveActionEnabled(holder.moveLater, later != -1);
 			holder.moveEarlier.setOnClickListener(v -> moveCard(card, -1));
@@ -736,7 +757,7 @@ public class DashboardFragment extends MainActivityFragment
 
 		private void moveCard(DashboardCard card, int direction) {
 			int from = cards.indexOf(card);
-			int target = getMoveTarget(from, direction, cards.size(), i -> cards.get(i).fixed);
+			int target = getMoveTarget(from, direction, cards.size(), i -> cards.get(i).isPinned());
 			if (target == -1) return;
 			manualReorder = true;
 			boolean moved;
@@ -754,6 +775,7 @@ public class DashboardFragment extends MainActivityFragment
 		public int getItemViewType(int position) {
 			DashboardCard card = cards.get(position);
 			if (card.smartTopState != null) return VIEW_TYPE_SMART_TOP_V2;
+			if (card.isHero()) return VIEW_TYPE_HERO;
 			return card.fixed && card.wide ? VIEW_TYPE_SMART_TOP : VIEW_TYPE_CARD;
 		}
 
@@ -1119,7 +1141,7 @@ public class DashboardFragment extends MainActivityFragment
 					(fromPosition >= cards.size()) || (toPosition >= cards.size())) {
 				return false;
 			}
-			if (cards.get(fromPosition).fixed || cards.get(toPosition).fixed) {
+			if (cards.get(fromPosition).isPinned() || cards.get(toPosition).isPinned()) {
 				return false;
 			}
 			move(cards, fromPosition, toPosition);

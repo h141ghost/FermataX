@@ -3,12 +3,12 @@
     <dimen name="dashboard_content_padding">9dp</dimen>
     <dimen name="dashboard_card_margin">5dp</dimen>
 
-    <dimen name="dashboard_tile_height">98dp</dimen>
+    <dimen name="dashboard_tile_height">134dp</dimen>
 	<dimen name="dashboard_tile_padding">10dp</dimen>
-	<dimen name="dashboard_tile_icon_size">72dp</dimen>
+	<dimen name="dashboard_tile_icon_size">64dp</dimen>
 	<dimen name="dashboard_tile_icon_padding">3dp</dimen>
     <dimen name="dashboard_tile_text_gap">12dp</dimen>
-    <dimen name="dashboard_tile_title_size">19sp</dimen>
+    <dimen name="dashboard_tile_title_size">21sp</dimen>
     <dimen name="dashboard_tile_subtitle_size">12sp</dimen>
 
 	<dimen name="dashboard_smart_height">144dp</dimen>
@@ -25,4 +25,7 @@
     <dimen name="dashboard_smart_action_padding">9dp</dimen>
     <dimen name="dashboard_smart_action_top_gap">8dp</dimen>
     <dimen name="dashboard_smart_actions_start_margin">102dp</dimen>
+    <dimen name="dashboard_youtube_height">150dp</dimen>
+    <dimen name="dashboard_youtube_icon_size">68dp</dimen>
+    <dimen name="dashboard_youtube_title_size">38sp</dimen>
 </resources>

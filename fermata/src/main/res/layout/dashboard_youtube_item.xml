@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/dashboard_youtube_height"
+    android:layout_margin="@dimen/dashboard_card_margin"
+    android:background="@drawable/dashboard_youtube_bg"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_width="@dimen/dashboard_youtube_icon_size"
+        android:layout_height="@dimen/dashboard_youtube_icon_size"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        app:srcCompat="@drawable/play"
+        app:tint="#FFFFFF" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:maxLines="1"
+        android:text="YouTube"
+        android:textColor="#FFFFFF"
+        android:textSize="@dimen/dashboard_youtube_title_size"
+        android:textStyle="bold" />
+</LinearLayout>

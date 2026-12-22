@@ -54,6 +54,20 @@ final class DashboardCard {
 				false, false, false, null, null);
 	}
 
+	/** The large YouTube tile: the only card that is wide but not a fixed SmartTop card. */
+	DashboardCard asHero() {
+		return new DashboardCard(item, playable, targetId, icon, title, subtitle, false, true,
+				playing, recentItems, smartTopState);
+	}
+
+	boolean isHero() {
+		return wide && !fixed;
+	}
+
+	boolean isPinned() {
+		return fixed || isHero();
+	}
+
 	DashboardCard withTitle(CharSequence title) {
 		return new DashboardCard(item, playable, targetId, icon, title, subtitle, fixed, wide,
 				playing, recentItems, smartTopState);
