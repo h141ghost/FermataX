@@ -126,7 +126,7 @@ jobs:
       # Mobile/Auto are internal source sets/test targets only and must never become separate
       # user-facing APKs, releases, or CI artifacts.
       - name: Package single FermataX universal APK
-        if: ${{ success() }}
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
@@ -139,7 +139,7 @@ jobs:
           cp "${apks[0]}" dist/FermataX-debug-universal.apk
 
       - name: Upload single FermataX universal APK
-        if: ${{ success() }}
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: FermataX-device-test-${{ github.sha }}
