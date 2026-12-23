@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE resources [
+    <!ENTITY action_find "[إأا]بحث عن|[إأا]بحث|دور على|دوّر على">
+    <!ENTITY action_open "[إأا]فتح">
+    <!ENTITY action_pause "[إأا]يقاف مؤقت|[أا]وقف مؤقتا?ً?|توقف مؤقتا?ً?">
+    <!ENTITY action_stop "[أا]وقف|توقف|[إا]يقاف">
+    <!ENTITY action_play "شغل|شغّل|تشغيل">
+    <!ENTITY location_folders "(ال)?مجلد(ات)?">
+    <!ENTITY location_favorites "(ال)?مفضل[ةه]">
+    <!ENTITY location_playlists "قوا[ئي]م التشغيل|قا[ئي]م[ةه] التشغيل">
+    <!ENTITY location_tv "(ال)?تلفزيون|(ال)?تلفاز|tv">
+    <!ENTITY location_youtube "(ال)?يوتيوب|youtube">
+    <!ENTITY location_browser "(ال)?متصفح|browser">
+    <!ENTITY time_unit_second "ثانية|ثانيه|ثواني|ثوان">
+    <!ENTITY time_unit_minute "دقيقة|دقيقه|دقائق|دقايق">
+    <!ENTITY time_unit_hour "ساعة|ساعه|ساعات">
+    ]>
+
+<resources>
+    <string name="vcmd_action_find">&action_find;</string>
+    <string name="vcmd_action_open">&action_open;</string>
+    <string name="vcmd_action_pause">&action_pause;</string>
+    <string name="vcmd_action_stop">&action_stop;</string>
+    <string name="vcmd_action_play">(&action_play;)|[إأا]بد[أا]|استمر|تابع</string>
+    <string name="vcmd_action_play_favorites">(&action_play;) (&location_favorites;)</string>
+    <string name="vcmd_action_sub_on">((شغل|شغّل|[أا]ظهر|فعل|فعّل) )?(ال)?ترجم[ةه]</string>
+    <string name="vcmd_action_sub_off">([أا]وقف|[أا]خف|[أا]خفي|[أا]طفئ|[أا]طفي|[أا]لغ|[أا]لغي) (ال)?ترجم[ةه]</string>
+    <string name="vcmd_action_sub_change">(غير|غيّر|بدل|بدّل) (ال)?ترجم[ةه]</string>
+    <string name="vcmd_action_audio_change">(غير|غيّر|بدل|بدّل) (مسار )?الصوت</string>
+    <string name="vcmd_location_folders">&location_folders;</string>
+    <string name="vcmd_location_favorites">&location_favorites;</string>
+    <string name="vcmd_location_playlists">&location_playlists;</string>
+    <string name="vcmd_location_tv">&location_tv;</string>
+    <string name="vcmd_location_youtube">&location_youtube;</string>
+    <string name="vcmd_location_browser">&location_browser;</string>
+    <string name="vcmd_time_unit_minute">&time_unit_minute;</string>
+    <string name="vcmd_time_unit_hour">&time_unit_hour;</string>
+    <string name="vcmd_nums">صفر واحد|واحدة|واحده اثنان|اثنين|اثنتين|إثنين ثلاثة|ثلاثه|ثلاث أربعة|اربعة|اربعه|أربع خمسة|خمسه|خمس ستة|سته|ست سبعة|سبعه|سبع ثمانية|ثمانيه|ثمان تسعة|تسعه|تسع</string>
+
+    <string name="vcmd_cur_track">(([أا]عرض|[إا]ظهر) )?(المقطع|المسار|ال[أا]غني[ةه]) الحالي[ةه]?</string>
+    <string name="vcmd_ff">(قدم|قدّم|تقدم|تقدّم|تخطى|تخطي|تخط) (?&lt;N&gt;\\p{Nd}+|\\p{L}+) ?(?&lt;U&gt;(&time_unit_second;)|(&time_unit_minute;)|(&time_unit_hour;))</string>
+    <string name="vcmd_rw">(رجع|رجّع|[أا]رجع|[إا]رجاع|تراجع) (?&lt;N&gt;\\p{Nd}+|\\p{L}+) ?(?&lt;U&gt;(&time_unit_second;)|(&time_unit_minute;)|(&time_unit_hour;))</string>
+    <string name="vcmd_find_play_open">((?&lt;A&gt;(&action_find;)|(&action_play;)|(&action_open;)) )?((في )?(?&lt;L&gt;(&location_folders;)|(&location_favorites;)|(&location_playlists;)|(&location_tv;)|(&location_youtube;)|(&location_browser;)) )?(?&lt;Q&gt;.+)</string>
+    <string name="vcmd_chat">((chat( ?gpt)?)|شات( جي بي تي)?)(?&lt;Q&gt;.*)</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="location_always_title">الموقع: السماح طوال الوقت</string>
+    <string name="location_always_sub">يُبقي السرعة والرحلة والطقس تعمل عندما يغطي تطبيق آخر شاشة السيارة أو يكون الهاتف مقفلاً.</string>
+    <string name="location_background_disclosure">بعض الهواتف (خصوصاً النسخ الصينية والشركات التي تقيّد تطبيقات الخلفية) تقطع الموقع أثناء عمل FermataX على شاشة السيارة. لبطاقة سرعة ورحلة وطقس مستقرة، اسمح أيضاً بالموقع «طوال الوقت». يبقى موقعك على هاتفك. يمكنك السماح الآن أو لاحقاً من الإعدادات.</string>
+    <string name="location_allow_now">السماح الآن</string>
+    <string name="location_skip">تخطّي</string>
+    <string name="location_state_missing">غير ممنوح</string>
+    <string name="location_state_while_using">أثناء استخدام التطبيق</string>
+    <string name="location_state_always">السماح طوال الوقت</string>
+    <string name="location_background_lower_message">ما زال Android يسمح لتطبيق FermataX باستخدام الموقع طوال الوقت. هل تريد فتح أذونات التطبيق لتغييره إلى «السماح أثناء استخدام التطبيق فقط»؟</string>
+    <string name="location_open_settings">فتح الإعدادات</string>
+    <string name="location_keep">إبقاء</string>
+    <string name="location_background_denied">لم يُمنح إذن الموقع «السماح طوال الوقت».</string>
+    <string name="location_background_enabled">الموقع مسموح طوال الوقت.</string>
+    <string name="location_speed_hint">اسمح بالموقع «طوال الوقت» لتبقى بطاقة السرعة والرحلة تعمل.</string>
+</resources>

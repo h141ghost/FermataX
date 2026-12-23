@@ -7,6 +7,9 @@ final class CarKeyboardModel {
 	static final String NUMBER_ROW = "1234567890";
 	static final String[] ALPHA_ROWS = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
 	static final String[] SYMBOL_ROWS = {"@#$%&-+()/", "*\"':;!?_=\\", "<>[]{}~`^|"};
+	// Written right to left, as they are read; the overlay reverses them for its left-to-right rows.
+	static final String[] ARABIC_ROWS = {"ضصثقفغعهخحج", "شسيبلاتنمكط", "ذئءؤرىةوزظد"};
+	static final String ARABIC_HAMZA = "أإآ";
 	private static final long CAPS_LOCK_INTERVAL_MS = 350;
 
 	enum Mode {ALPHA, SYMBOLS}
@@ -16,6 +19,17 @@ final class CarKeyboardModel {
 	private Mode mode = Mode.ALPHA;
 	private ShiftState shiftState = ShiftState.OFF;
 	private long lastShiftTap;
+
+	private boolean arabic;
+
+	boolean isArabic() {
+		return arabic;
+	}
+
+	void setArabic(boolean arabic) {
+		this.arabic = arabic;
+		shiftState = ShiftState.OFF;
+	}
 
 	Mode getMode() {
 		return mode;

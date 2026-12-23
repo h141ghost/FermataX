@@ -37,7 +37,8 @@ public class LanguagesAcceptanceTest {
 
 	@Test public void languageListOffersTheThreeNewLanguagesAfterTheExistingSix() {
 		List<Lang> values = Lang.getValues();
-		assertEquals(9, values.size());
+		assertEquals(10, values.size());
+		assertTrue(values.contains(Lang.AR));
 		assertEquals(List.of(Lang.EN, Lang.VI, Lang.RU, Lang.ES, Lang.PT, Lang.ZH_TW), values.subList(0, 6));
 		assertTrue(values.contains(Lang.TR));
 		assertTrue(values.contains(Lang.DE));

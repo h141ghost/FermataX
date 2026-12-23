@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_header_nothing_playing">لا يوجد تشغيل</string>
+    <string name="phone_header_aa_disconnect">Android Auto غير متصل</string>
+    <string name="phone_header_aa_connected">Android Auto متصل</string>
+    <string name="phone_open_on_car_strip_title">فتح في السيارة</string>
+</resources>

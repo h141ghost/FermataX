@@ -15,14 +15,14 @@ public final class VoiceIntentParser {
 	private static final Map<String, String> ADDON_ALIASES = new LinkedHashMap<>();
 
 	static {
-		alias("youtube", "youtube", "you tube", "yt");
+		alias("youtube", "youtube", "you tube", "yt", "يوتيوب", "اليوتيوب");
 		alias("tv", "tv", "television", "tivi", "truyền hình", "truyen hinh",
-				"xtream", "xtreme", "iptv");
-		alias("radio", "radio", "đài", "dai");
+				"xtream", "xtreme", "iptv", "التلفزيون", "تلفزيون");
+		alias("radio", "radio", "đài", "dai", "الراديو", "راديو");
 		alias("stremio", "stremio");
-		alias("podcast", "podcast", "podcasts");
-		alias("audiobook", "audiobook", "audiobooks", "sách nói", "sach noi");
-		alias("web", "web", "browser", "trình duyệt", "trinh duyet");
+		alias("podcast", "podcast", "podcasts", "البودكاست", "بودكاست");
+		alias("audiobook", "audiobook", "audiobooks", "sách nói", "sach noi", "الكتب الصوتية", "كتب صوتية");
+		alias("web", "web", "browser", "trình duyệt", "trinh duyet", "المتصفح", "متصفح");
 		alias("chatgpt", "chatgpt", "chat gpt", "gpt", "assistant", "trợ lý", "tro ly");
 	}
 
@@ -38,23 +38,23 @@ public final class VoiceIntentParser {
 		String text = normalize(phrase);
 		if (text.isEmpty()) return null;
 
-		if (isAny(text, "play", "phát", "phat", "resume", "tiếp tục", "tiep tuc"))
+		if (isAny(text, "play", "شغل", "تشغيل", "استمر", "أكمل", "اكمل", "phát", "phat", "resume", "tiếp tục", "tiep tuc"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.PLAY);
-		if (isAny(text, "pause", "tạm dừng", "tam dung"))
+		if (isAny(text, "pause", "إيقاف مؤقت", "ايقاف مؤقت", "وقف مؤقت", "tạm dừng", "tam dung"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.PAUSE);
-		if (isAny(text, "stop", "dừng", "dung"))
+		if (isAny(text, "stop", "توقف", "إيقاف", "ايقاف", "وقف", "dừng", "dung"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.STOP);
-		if (isAny(text, "next", "next track", "next item", "bài tiếp theo", "bai tiep theo",
+		if (isAny(text, "next", "التالي", "اللي بعده", "next track", "next item", "bài tiếp theo", "bai tiep theo",
 				"kênh tiếp theo", "kenh tiep theo", "tập tiếp theo", "tap tiep theo"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.NEXT);
-		if (isAny(text, "previous", "previous track", "previous item", "bài trước",
+		if (isAny(text, "previous", "السابق", "اللي قبله", "previous track", "previous item", "bài trước",
 				"bai truoc", "kênh trước", "kenh truoc", "tập trước", "tap truoc"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.PREVIOUS);
-		if (isAny(text, "go back", "quay lại", "quay lai"))
+		if (isAny(text, "go back", "رجوع", "ارجع", "quay lại", "quay lai"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.BACK);
-		if (isAny(text, "what is playing", "now playing", "đang phát gì", "dang phat gi"))
+		if (isAny(text, "what is playing", "ماذا يعمل الآن", "شنو الشغال", "now playing", "đang phát gì", "dang phat gi"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.OPEN_CURRENT);
-		if (isAny(text, "play favorites", "play my favorites", "phát mục yêu thích",
+		if (isAny(text, "play favorites", "شغل المفضلة", "تشغيل المفضلة", "play my favorites", "phát mục yêu thích",
 				"phat muc yeu thich"))
 			return VoiceIntent.playback(VoiceIntent.PlaybackAction.PLAY_FAVORITES);
 
@@ -96,40 +96,40 @@ public final class VoiceIntentParser {
 	public static int parseSelectionIndex(@Nullable String phrase) {
 		String text = normalize(phrase);
 		if (text.isEmpty()) return -1;
-		if (isAny(text, "1", "one", "first", "number one", "result one", "số một",
+		if (isAny(text, "1", "١", "الأول", "الاول", "رقم واحد", "one", "first", "number one", "result one", "số một",
 				"so mot", "kết quả một", "ket qua mot"))
 			return 0;
-		if (isAny(text, "2", "two", "second", "number two", "result two", "số hai",
+		if (isAny(text, "2", "٢", "الثاني", "رقم اثنين", "two", "second", "number two", "result two", "số hai",
 				"so hai", "kết quả hai", "ket qua hai"))
 			return 1;
-		if (isAny(text, "3", "three", "third", "number three", "result three", "số ba",
+		if (isAny(text, "3", "٣", "الثالث", "رقم ثلاثة", "three", "third", "number three", "result three", "số ba",
 				"so ba", "kết quả ba", "ket qua ba"))
 			return 2;
 		return -1;
 	}
 
 	private static VoiceIntent.SearchAction parseSearchAction(String text) {
-		if (startsWithAny(text, "play ", "phát ", "phat "))
+		if (startsWithAny(text, "play ", "شغل ", "تشغيل ", "phát ", "phat "))
 			return VoiceIntent.SearchAction.PLAY;
-		if (startsWithAny(text, "find ", "search ", "tìm ", "tim ", "tìm kiếm ", "tim kiem "))
+		if (startsWithAny(text, "find ", "ابحث عن ", "ابحث في ", "ابحث ", "بحث عن ", "دور على ", "search ", "tìm ", "tim ", "tìm kiếm ", "tim kiem "))
 			return VoiceIntent.SearchAction.FIND;
-		if (startsWithAny(text, "open ", "mở ", "mo "))
+		if (startsWithAny(text, "open ", "افتح ", "mở ", "mo "))
 			return VoiceIntent.SearchAction.OPEN;
 		return null;
 	}
 
 	private static String removeAction(String text, VoiceIntent.SearchAction action) {
 		String[] prefixes = switch (action) {
-			case PLAY -> new String[]{"play ", "phát ", "phat "};
-			case FIND -> new String[]{"find ", "search ", "tìm kiếm ", "tim kiem ", "tìm ", "tim "};
-			case OPEN -> new String[]{"open ", "mở ", "mo "};
+			case PLAY -> new String[]{"play ", "شغل ", "تشغيل ", "phát ", "phat "};
+			case FIND -> new String[]{"find ", "ابحث عن ", "ابحث في ", "ابحث ", "بحث عن ", "دور على ", "search ", "tìm kiếm ", "tim kiem ", "tìm ", "tim "};
+			case OPEN -> new String[]{"open ", "افتح ", "mở ", "mo "};
 		};
 		for (String prefix : prefixes) if (text.startsWith(prefix)) return text.substring(prefix.length()).trim();
 		return text;
 	}
 
 	private static String removeContentQualifier(String text) {
-		String[] qualifiers = {"video ", "channel ", "kênh ", "kenh ", "bài ", "bai ",
+		String[] qualifiers = {"عن ", "فيديو ", "قناة ", "أغنية ", "اغنية ", "فيلم ", "مسلسل ", "حلقة ", "كتاب ", "video ", "channel ", "kênh ", "kenh ", "bài ", "bai ",
 				"movie ", "film ", "phim ", "series ",
 				"episode ", "tập ", "tap ", "book ", "sách ", "sach "};
 		for (String qualifier : qualifiers) if (text.startsWith(qualifier)) return text.substring(qualifier.length()).trim();
@@ -149,7 +149,8 @@ public final class VoiceIntentParser {
 	private static String normalize(String phrase) {
 		if (phrase == null) return "";
 		String text = Normalizer.normalize(phrase, Normalizer.Form.NFKC).trim().toLowerCase(Locale.ROOT);
-		text = text.replaceAll("[,.!?;:]+", " ").replaceAll("\\s+", " ");
+		// Arabic recognisers may add vowel marks and use Arabic punctuation.
+		text = text.replaceAll("[\\u064B-\\u0652\\u0640]", "").replaceAll("[,.!?;:،؛؟]+", " ").replaceAll("\\s+", " ");
 		return text;
 	}
 }

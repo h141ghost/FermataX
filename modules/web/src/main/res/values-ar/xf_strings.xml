@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xf_browser_hint">ابحث أو اكتب عنوان موقع</string>
+    <string name="xf_open_tabs">الصفحات المفتوحة</string>
+    <string name="xf_av_sync">مزامنة الصوت والصورة تلقائياً على Android Auto</string>
+    <string name="xf_av_sync_sub">يؤخّر إطارات الفيديو لتطابق تأخّر صوت Bluetooth أو سماعات السيارة.</string>
+    <string name="xf_max_quality">الحد الأعلى للجودة</string>
+    <string name="xf_max_quality_sub">%1$s. يحدّ الدقة عند تفعيل أعلى جودة تلقائياً لتوفير البطارية والبيانات.</string>
+    <string name="xf_max_quality_none">بلا حد</string>
+    <string name="xf_sync_badge">إظهار زر المزامنة (⏱)</string>
+    <string name="xf_sync_badge_sub">يعرض زر ⏱ الصغير في زاوية الفيديو على شاشة السيارة. تستمر المزامنة عند إخفائه.</string>
+    <string name="xf_badge_pos_yt">موضع ⏱ في YouTube</string>
+    <string name="xf_badge_pos_web">موضع ⏱ في المتصفح</string>
+    <string name="xf_badge_pos_sub">%1$s. يمكنك أيضاً سحب ⏱ بإصبعك فوق الفيديو.</string>
+    <string name="xf_badge_pos_tl">أعلى اليسار</string>
+    <string name="xf_badge_pos_tr">أعلى اليمين</string>
+    <string name="xf_badge_pos_bl">أسفل اليسار</string>
+    <string name="xf_badge_pos_br">أسفل اليمين</string>
+    <string name="xf_badge_pos_drag">حيث سحبته</string>
+    <string name="xf_link_probe">إشارة المزامنة</string>
+    <string name="xf_link_probe_sub">%1$s. يشغّل نغمة قصيرة أثناء قياس 🎤 لمعرفة تأخّر سماعات السيارة حتى في المواقع المحمية.</string>
+    <string name="xf_link_probe_off">متوقفة</string>
+    <string name="xf_link_probe_hi">نغمة غير مسموعة (18–19.5 kHz)</string>
+    <string name="xf_link_probe_lo">نقرات مسموعة (2–4 kHz)</string>
+    <string name="xf_subtitles">الترجمة</string>
+    <string name="xf_subtitles_off">متوقفة</string>
+    <string name="xf_subtitles_none">لا توجد ترجمة لهذا الفيديو</string>
+    <string name="xf_subtitles_translate">ترجمة تلقائية: %1$s</string>
+    <string name="xf_audio_track">المسار الصوتي</string>
+    <string name="xf_loop">تكرار الفيديو</string>
+    <string name="xf_stable_volume">صوت ثابت</string>
+    <string name="xf_sync_test">اختبار المزامنة (وميض + صفير)</string>
+    <string name="xf_cam_sync">مزامنة الصوت والصورة (بالكاميرا)</string>
+    <string name="xf_cam_sync_sub">معايرة لمرة واحدة (نحو دقيقة) والسيارة متصلة ومتوقفة: تقيس وميض شاشة السيارة مقابل صفير السماعة بكاميرا الهاتف.</string>
+</resources>

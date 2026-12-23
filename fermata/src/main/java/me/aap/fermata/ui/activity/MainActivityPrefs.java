@@ -320,7 +320,12 @@ public interface MainActivityPrefs
 	}
 
 	default String getVoiceControlLang(MainActivityDelegate a) {
-		return a.getPrefs().getStringPref(VOICE_CONTROL_LANG);
+		MainActivityPrefs prefs = a.getPrefs();
+		// An Arabic interface listens in Arabic unless the user picked a voice language.
+		if (!prefs.hasPref(VOICE_CONTROL_LANG) && "ar".equals(prefs.getLocalePref().getLanguage())) {
+			return "ar-IQ";
+		}
+		return prefs.getStringPref(VOICE_CONTROL_LANG);
 	}
 
 	default boolean getVoiceControlAutoLangPref() {
@@ -378,7 +383,7 @@ public interface MainActivityPrefs
     ;
 
 		private static final List<Lang> values = List.of(values());
-		private static final List<Lang> SUPPORTED_VALUES = List.of(EN, VI, RU, ES, PT, ZH_TW, TR, DE, IT);
+		private static final List<Lang> SUPPORTED_VALUES = List.of(EN, VI, RU, ES, PT, ZH_TW, TR, DE, IT, AR);
 		private static final Map<String, Lang> nameToValue = new HashMap<>();
 		public final Locale locale;
 

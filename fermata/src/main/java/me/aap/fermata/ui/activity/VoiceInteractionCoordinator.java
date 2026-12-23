@@ -322,7 +322,7 @@ final class VoiceInteractionCoordinator {
 						intent.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true);
 						intent.putStringArrayListExtra(
 								RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
-								new ArrayList<>(List.of("en-US", "vi-VN")));
+								new ArrayList<>(List.of("ar-IQ", "en-US", "vi-VN")));
 					}
 					speechListener = new VoiceRecognitionSession(activity, promise, textInput,
 							adaptiveAllowed, voiceSession.getMode() == VoiceSession.Mode.SELECTION);

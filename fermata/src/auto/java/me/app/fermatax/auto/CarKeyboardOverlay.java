@@ -122,6 +122,8 @@ final class CarKeyboardOverlay {
 		keys = new LinearLayout(activity);
 		keys.setOrientation(LinearLayout.VERTICAL);
 		keys.setPadding(0, dp(7), 0, 0);
+		// Key order is physical: it must not be mirrored when the app language is right-to-left.
+		keys.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
 		panel.addView(keys, new LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT));
 	}
 
@@ -130,6 +132,9 @@ final class CarKeyboardOverlay {
 		this.target = target;
 		this.submitOnEnter = submitOnEnter;
 		model.reset();
+		model.setArabic("ar".equals(java.util.Locale.getDefault().getLanguage()) && !isPassword(target) &&
+				((target.getInputType() & android.text.InputType.TYPE_MASK_VARIATION) !=
+						android.text.InputType.TYPE_TEXT_VARIATION_URI));
 		inputAction = CarKeyboardModel.resolveAction(target.getImeOptions(), target.getInputType(),
 				target.getMaxLines() == 1, submitOnEnter);
 		CharSequence hint = target.getHint();
@@ -227,8 +232,14 @@ final class CarKeyboardOverlay {
 		stopDeleteRepeat();
 		keys.removeAllViews();
 		focusRows.clear();
-		addCharacterRow(CarKeyboardModel.NUMBER_ROW, 0);
-		if (model.getMode() == CarKeyboardModel.Mode.ALPHA) {
+		boolean arabic = model.isArabic() && (model.getMode() == CarKeyboardModel.Mode.ALPHA);
+		addCharacterRow(arabic ? CarKeyboardModel.NUMBER_ROW + CarKeyboardModel.ARABIC_HAMZA :
+				CarKeyboardModel.NUMBER_ROW, 0);
+		if (arabic) {
+			addCharacterRow(reverse(CarKeyboardModel.ARABIC_ROWS[0]), 0);
+			addCharacterRow(reverse(CarKeyboardModel.ARABIC_ROWS[1]), 0);
+			addArabicBottomRow();
+		} else if (model.getMode() == CarKeyboardModel.Mode.ALPHA) {
 			addCharacterRow(CarKeyboardModel.ALPHA_ROWS[0], 0);
 			addCharacterRow(CarKeyboardModel.ALPHA_ROWS[1], 0.5f);
 			addAlphaBottomRow();
@@ -258,6 +269,35 @@ final class CarKeyboardOverlay {
 			cursor += 1;
 		}
 		if (sideWeight > 0) addSpacer(row, sideWeight);
+		addRow(row, focus);
+	}
+
+	private static String reverse(String value) {
+		return new StringBuilder(value).reverse().toString();
+	}
+
+	private void addArabicBottomRow() {
+		String characters = reverse(CarKeyboardModel.ARABIC_ROWS[2]);
+		LinearLayout row = row();
+		FocusRow focus = new FocusRow(characters.length() + 1.35f);
+		float cursor = 0;
+		for (char character : characters.toCharArray()) {
+			Button button = key(String.valueOf(character));
+			button.setOnClickListener(v -> append(String.valueOf(character)));
+			row.addView(button, keyParams(1));
+			focus.add(button, cursor + 0.5f);
+			cursor += 1;
+		}
+
+		AppCompatImageButton backspace = iconKey(R.drawable.keyboard_backspace,
+				R.string.car_keyboard_delete, false);
+		backspace.setOnClickListener(v -> delete());
+		backspace.setOnLongClickListener(v -> {
+			setText("");
+			return true;
+		});
+		row.addView(backspace, keyParams(1.35f));
+		focus.add(backspace, cursor + 0.675f);
 		addRow(row, focus);
 	}
 
@@ -316,7 +356,7 @@ final class CarKeyboardOverlay {
 
 	private void addControlRow() {
 		LinearLayout row = row();
-		float[] weights = {1.35f, 0.8f, 4.2f, 0.8f, 1.85f};
+		float[] weights = {1.35f, 0.8f, 3.2f, 0.8f, 1.85f};
 		FocusRow focus = new FocusRow(9f);
 		float cursor = 0;
 
@@ -329,8 +369,18 @@ final class CarKeyboardOverlay {
 		focus.add(mode, cursor + (weights[0] / 2));
 		cursor += weights[0];
 
-		Button comma = key(",");
-		comma.setOnClickListener(v -> append(","));
+		Button language = modifier(model.isArabic() ? "EN" : "ع");
+		language.setOnClickListener(v -> {
+			model.setArabic(!model.isArabic());
+			renderKeys();
+		});
+		row.addView(language, keyParams(1f));
+		focus.add(language, cursor + 0.5f);
+		cursor += 1f;
+
+		String commaText = model.isArabic() ? "،" : ",";
+		Button comma = key(commaText);
+		comma.setOnClickListener(v -> append(commaText));
 		row.addView(comma, keyParams(weights[1]));
 		focus.add(comma, cursor + (weights[1] / 2));
 		cursor += weights[1];

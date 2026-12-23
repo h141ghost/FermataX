@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audiobook_continue">متابعة الاستماع</string>
+    <string name="audiobook_library">المكتبة</string>
+    <string name="audiobook_downloads">التنزيلات</string>
+    <string name="audiobook_discover">اكتشف كتباً مجانية</string>
+    <string name="audiobook_sources">المصادر</string>
+    <string name="audiobook_source_local">مجلد محلي</string>
+    <string name="audiobook_source_librivox">LibriVox</string>
+    <string name="audiobook_source_audiobookshelf">Audiobookshelf</string>
+    <string name="audiobook_source_opds">فهرس OPDS</string>
+    <string name="audiobook_add_folder">إضافة مجلد كتب صوتية</string>
+    <string name="audiobook_add_source">إضافة مصدر كتب صوتية</string>
+    <string name="audiobook_add_audiobookshelf">إضافة Audiobookshelf</string>
+    <string name="audiobook_add_opds">إضافة فهرس OPDS</string>
+    <string name="audiobook_server_url">رابط الخادم</string>
+    <string name="audiobook_bearer_token">رمز Bearer (اختياري)</string>
+    <string name="audiobook_add_failed">تعذّرت إضافة مصدر الكتب الصوتية</string>
+    <string name="audiobook_delete_source_title">إزالة مصدر الكتب الصوتية؟</string>
+    <string name="audiobook_delete_source_message">إزالة %1$s وسجل الاستماع؟</string>
+    <string name="audiobook_search_librivox">بحث في LibriVox</string>
+    <string name="audiobook_popular">كتب مجانية شائعة</string>
+    <string name="audiobook_latest">المضافة حديثاً</string>
+    <string name="audiobook_add_to_library">إضافة إلى المكتبة</string>
+    <string name="audiobook_import_failed">تعذّرت إضافة هذا الكتاب</string>
+    <string name="audiobook_download_book">تنزيل الكتاب</string>
+    <string name="audiobook_delete_download">إزالة التنزيل</string>
+    <string name="audiobook_download_failed">فشل تنزيل الكتاب الصوتي</string>
+</resources>
