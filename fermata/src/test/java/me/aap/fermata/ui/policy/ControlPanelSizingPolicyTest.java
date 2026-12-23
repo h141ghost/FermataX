@@ -10,9 +10,9 @@ public class ControlPanelSizingPolicyTest {
 	public void narrowCellScalesGlyphAndKeepsPrimarySurfaceSquare() {
 		ControlPanelSizingPolicy.Geometry g = ControlPanelSizingPolicy.resolve(44, 64);
 		assertEquals(44, g.visualSize());
-		assertEquals(23, g.glyphSize());
-		assertEquals(10, g.horizontalPadding());
-		assertEquals(20, g.verticalPadding());
+		assertEquals(28, g.glyphSize());
+		assertEquals(8, g.horizontalPadding());
+		assertEquals(18, g.verticalPadding());
 		assertEquals(0, g.backgroundInsetX());
 		assertEquals(10, g.backgroundInsetY());
 	}
@@ -21,9 +21,9 @@ public class ControlPanelSizingPolicyTest {
 	public void wideCellCentersAReasonableVisualWithoutGrowingWithTheWholeRail() {
 		ControlPanelSizingPolicy.Geometry g = ControlPanelSizingPolicy.resolve(96, 64);
 		assertEquals(64, g.visualSize());
-		assertEquals(33, g.glyphSize());
-		assertEquals(31, g.horizontalPadding());
-		assertEquals(15, g.verticalPadding());
+		assertEquals(41, g.glyphSize());
+		assertEquals(27, g.horizontalPadding());
+		assertEquals(11, g.verticalPadding());
 		assertEquals(16, g.backgroundInsetX());
 		assertEquals(0, g.backgroundInsetY());
 	}

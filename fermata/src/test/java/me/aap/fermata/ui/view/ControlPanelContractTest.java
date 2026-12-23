@@ -53,9 +53,9 @@ public class ControlPanelContractTest {
 			assertTrue(layout.contains("android:layout_height=\"@dimen/control_panel_height\""));
 			assertTrue(layout.contains("android:maxHeight=\"@dimen/control_panel_seek_track_height\""));
 			assertTrue(viewBlock(layout, "show_hide_bars").contains(
-					"app:layout_constraintStart_toStartOf=\"parent\""));
-			assertTrue(viewBlock(layout, "control_menu_button").contains(
 					"app:layout_constraintEnd_toEndOf=\"parent\""));
+			assertTrue(viewBlock(layout, "control_menu_button").contains(
+					"app:layout_constraintStart_toStartOf=\"parent\""));
 		}
 		String panel = source("ui/view/ControlPanelView.java");
 		assertFalse(panel.contains("applyDriverSideControls"));
@@ -67,9 +67,9 @@ public class ControlPanelContractTest {
 		String dimensions = resource("values/dimens.xml");
 		String wideDimensions = resource("values-w840dp/dimens.xml");
 		String panel = source("ui/view/ControlPanelView.java");
-		assertTrue(dimensions.contains("name=\"control_panel_edge_action_size\">44dp"));
+		assertTrue(dimensions.contains("name=\"control_panel_edge_action_size\">52dp"));
 		assertTrue(dimensions.contains("name=\"control_panel_edge_action_padding\">8dp"));
-		assertTrue(wideDimensions.contains("name=\"control_panel_edge_action_size\">48dp"));
+		assertTrue(wideDimensions.contains("name=\"control_panel_edge_action_size\">56dp"));
 		assertTrue(panel.contains("R.dimen.control_panel_edge_action_size"));
 		assertTrue(panel.contains("setEdgeActionSize(R.id.show_hide_bars_icon"));
 		assertTrue(panel.contains("setEdgeActionSize(R.id.control_menu_button_icon"));

@@ -3,7 +3,7 @@ package me.aap.fermata.ui.policy;
 /** Pure geometry for transport controls. Keeps hit cells layout-owned while sizing visuals to the
  * actual measured cell instead of fixed dp glyph assumptions. */
 public final class ControlPanelSizingPolicy {
-	private static final float GLYPH_RATIO = 0.52F;
+	private static final float GLYPH_RATIO = 0.64F;
 
 	private ControlPanelSizingPolicy() {
 	}

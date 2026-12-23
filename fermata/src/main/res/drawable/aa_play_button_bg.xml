@@ -8,9 +8,20 @@
         </shape>
     </item>
     <item>
-        <shape android:shape="rectangle">
-            <solid android:color="?attr/colorAccent" />
-			<corners android:radius="32dp" />
-        </shape>
+        <selector>
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/colorAccent" />
+                    <stroke android:width="4dp" android:color="#FF8F00" />
+                    <corners android:radius="32dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/colorAccent" />
+                    <corners android:radius="32dp" />
+                </shape>
+            </item>
+        </selector>
     </item>
 </ripple>
