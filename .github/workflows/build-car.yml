@@ -42,7 +42,7 @@ jobs:
           set -e
           CMAKE_BIN="$(find "$ANDROID_SDK_ROOT"/cmake/* -maxdepth 1 -type d -name bin 2>/dev/null | sort -V | tail -1)"
           [ -z "$CMAKE_BIN" ] || export PATH="$CMAKE_BIN:$PATH"
-          ./gradlew fermata:packageAutoReleaseUniversalApk -PAPP_ID_SFX=.ar -PSIGN_WITH_DEBUG_KEY=true --no-daemon --stacktrace
+          ./gradlew fermata:packageAutoDebugUniversalApk -PAPP_ID_SFX=.ar -PCAR_BUILD=true --no-daemon --stacktrace
           mkdir -p dist
           find fermata/build/outputs/apk_from_bundle -name 'fermata*.apk' -exec cp {} dist/FermataX-AR.apk \;
       - uses: actions/upload-artifact@v4
