@@ -49,6 +49,14 @@ subprojects {
     }
 
     android {
+        // Personal car build: every module must agree with the app on being non-debuggable.
+        if (project.hasProperty('CAR_BUILD')) {
+            buildTypes {
+                debug {
+                    debuggable false
+                }
+            }
+        }
         compileSdk SDK_COMPILE_VERSION
         ndkVersion = libs.versions.ndkVersion.get()
 
