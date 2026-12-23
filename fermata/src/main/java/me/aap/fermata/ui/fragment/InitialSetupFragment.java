@@ -44,7 +44,8 @@ public class InitialSetupFragment extends me.aap.utils.ui.fragment.ActivityFragm
 	private static final int VOICE_SYSTEM = 1;
 	private static final int VOICE_ENGLISH = 2;
 	private static final int VOICE_VIETNAMESE = 3;
-	private static final int VOICE_AUTO = 4;
+	private static final int VOICE_ARABIC = 4;
+	private static final int VOICE_AUTO = 5;
 	// Marks status text that keeps its semantic colour.
 	private static final String STATE_TAG = "permission_state";
 	private static final NavBarView.Mediator HIDDEN_NAV = new NavBarView.Mediator() {
@@ -397,7 +398,8 @@ public class InitialSetupFragment extends me.aap.utils.ui.fragment.ActivityFragm
 				getString(R.string.initial_setup_voice_same_app),
 				getString(R.string.initial_setup_voice_system),
 				getString(R.string.initial_setup_voice_english),
-				getString(R.string.initial_setup_voice_vietnamese)));
+				getString(R.string.initial_setup_voice_vietnamese),
+				getString(R.string.initial_setup_voice_arabic)));
 		boolean autoSupported = android.os.Build.VERSION.SDK_INT >=
 				android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
 		if (autoSupported) labels.add(getString(R.string.initial_setup_voice_auto));
@@ -407,6 +409,7 @@ public class InitialSetupFragment extends me.aap.utils.ui.fragment.ActivityFragm
 		int selection = current.equals(app.toLanguageTag()) ? VOICE_SAME_AS_APP : VOICE_SYSTEM;
 		if (current.startsWith("en")) selection = VOICE_ENGLISH;
 		else if (current.startsWith("vi")) selection = VOICE_VIETNAMESE;
+		else if (current.startsWith("ar")) selection = VOICE_ARABIC;
 		if (autoSupported && activity.getPrefs().getVoiceControlAutoLangPref()) selection = VOICE_AUTO;
 		voiceLanguage.setSelection(selection);
 	}
@@ -456,6 +459,7 @@ public class InitialSetupFragment extends me.aap.utils.ui.fragment.ActivityFragm
 		return switch (voiceLanguage.getSelectedItemPosition()) {
 			case VOICE_ENGLISH -> Locale.ENGLISH.toLanguageTag();
 			case VOICE_VIETNAMESE -> "vi-VN";
+			case VOICE_ARABIC -> "ar-IQ";
 			case VOICE_SYSTEM -> systemLocale().toLanguageTag();
 			default -> selectedAppLocale().toLanguageTag();
 		};

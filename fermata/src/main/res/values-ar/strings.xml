@@ -349,7 +349,7 @@
     <string name="initial_setup_voice_system">لغة النظام</string>
     <string name="initial_setup_voice_english">الإنجليزية</string>
     <string name="initial_setup_voice_vietnamese">الفيتنامية</string>
-    <string name="initial_setup_voice_auto">كشف تلقائي للإنجليزية/الفيتنامية</string>
+    <string name="initial_setup_voice_auto">كشف تلقائي (العربية / الإنجليزية / الفيتنامية)</string>
     <string name="initial_setup_test_microphone">اختبار الميكروفون</string>
     <string name="initial_setup_test_disabled">التحكم الصوتي معطّل.</string>
     <string name="initial_setup_test_running">جارٍ الاستماع…</string>
